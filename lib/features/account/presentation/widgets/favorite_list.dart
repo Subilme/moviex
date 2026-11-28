@@ -8,8 +8,13 @@ import 'package:moviex/core/widgets/skeleton_loader/list_skeleton_loader.dart';
 import 'package:moviex/features/account/presentation/providers/favorites_notifier.dart';
 import 'package:moviex/features/movies/domain/entities/movie.dart';
 
-class FavoriteList extends ConsumerWidget {
-  const FavoriteList({super.key});
+class const FavoriteList({
+  super.key,
+  required this.onAllTap,
+  required this.onMovieTap,
+}) extends ConsumerWidget {
+  final ValueChanged<int> onMovieTap;
+  final VoidCallback onAllTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -38,7 +43,7 @@ class FavoriteList extends ConsumerWidget {
       children: [
         Expanded(child: Text("Избранное", style: AppTextStyles.titleLarge)),
         TextButton(
-          onPressed: () {},
+          onPressed: onAllTap,
           child: Text(
             "Посмотреть все",
             style: AppTextStyles.body.copyWith(color: AppColors.textPrimary),
@@ -53,8 +58,10 @@ class FavoriteList extends ConsumerWidget {
       height: 250,
       child: ListView.separated(
         scrollDirection: .horizontal,
-        itemBuilder: (context, index) =>
-            MovieCard(movie: data[index], width: 140),
+        itemBuilder: (context, index) => MovieCard(
+          movie: data[index],
+          onTap: () => onMovieTap(data[index].id),
+        ),
         separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.s12),
         itemCount: data.length,
       ),

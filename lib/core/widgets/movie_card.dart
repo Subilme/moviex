@@ -1,14 +1,17 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:moviex/core/theme/app_theme.dart';
 import 'package:moviex/features/account/presentation/widgets/favorite_icon.dart';
 import 'package:moviex/features/movies/domain/entities/movie.dart';
 
-class MovieCard extends StatelessWidget {
+class const MovieCard({
+  super.key,
+  required this.movie,
+  this.width = 140,
+  this.onTap,
+}) extends StatelessWidget {
   final Movie movie;
-  final double? width;
+  final double width;
   final VoidCallback? onTap;
-
-  const MovieCard({super.key, required this.movie, this.width, this.onTap});
 
   @override
   Widget build(BuildContext context) {

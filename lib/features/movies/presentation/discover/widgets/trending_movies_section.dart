@@ -88,7 +88,6 @@ class _TrendingMoviesSectionState extends ConsumerState<TrendingMoviesSection>
                 itemBuilder: (context, index) => MovieCard(
                   movie: data[index],
                   onTap: () => widget.onMovieTap(data[index].id),
-                  width: 140,
                 ),
                 separatorBuilder: (_, _) =>
                     const SizedBox(width: AppSpacing.s12),

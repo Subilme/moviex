@@ -56,7 +56,6 @@ class PopularMoviesSection extends ConsumerWidget {
                 itemBuilder: (context, index) => MovieCard(
                   movie: data[index],
                   onTap: () => onMovieTap(data[index].id),
-                  width: 140,
                 ),
                 separatorBuilder: (_, _) =>
                     const SizedBox(width: AppSpacing.s12),

@@ -32,7 +32,7 @@ class const ProfileHeader({super.key, required this.user})
 
   Widget _buildAvatar() {
     return Image.network(
-      user.avatarUrl!,
+      user.avatarUrl ?? "",
       fit: BoxFit.cover,
       frameBuilder: (context, child, frame, wasSynchronouslyLoaded) =>
           Container(

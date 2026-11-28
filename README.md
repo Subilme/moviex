@@ -21,9 +21,9 @@ The application provides access to trending and popular movies, detailed movie i
 |----------------------------------------|------------------------------------------------|
 | ![Home](screenshots/discover_page.png) | ![Movie Details](screenshots/movie_detail.png) |
 
-| Profile                                  |
-|------------------------------------------|
-| ![Profile](screenshots/profile_page.png) |
+| Profile                                  | Favorites                                    |
+|------------------------------------------|----------------------------------------------|
+| ![Profile](screenshots/profile_page.png) | ![Favorites](screenshots/favorites_page.png) |
 
 ## Tech Stack
 

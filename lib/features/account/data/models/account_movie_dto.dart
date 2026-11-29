@@ -40,6 +40,26 @@ class AccountMovieDto {
     this.rating = 0,
   });
 
+  factory fromMovie(Movie movie) => AccountMovieDto(
+    adult: movie.adult,
+    backdropPath: movie.backdropPath,
+    // The details screen fills `genres` but not `genreIds`.
+    genreIds: movie.genreIds.isNotEmpty
+        ? movie.genreIds
+        : [for (final g in movie.genres) g.id],
+    id: movie.id,
+    originalLanguage: movie.originalLanguage,
+    originalTitle: movie.originalTitle,
+    overview: movie.overview,
+    popularity: movie.popularity,
+    posterPath: movie.posterPath,
+    releaseDate: movie.releaseDate,
+    title: movie.title,
+    video: movie.video,
+    voteAverage: movie.voteAverage,
+    voteCount: movie.voteCount,
+  );
+
   factory AccountMovieDto.fromJson(Map<String, dynamic> json) =>
       _$AccountMovieDtoFromJson(json);
 

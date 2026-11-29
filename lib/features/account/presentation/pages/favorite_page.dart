@@ -2,8 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:moviex/core/network/failure_exception.dart';
 import 'package:moviex/core/theme/app_theme.dart';
+import 'package:moviex/core/widgets/empty_state_view.dart';
 import 'package:moviex/core/widgets/movie_card.dart';
 import 'package:moviex/features/account/presentation/providers/favorites_notifier.dart';
+import 'package:moviex/features/account/presentation/providers/favorites_sync_status_provider.dart';
+import 'package:moviex/features/account/presentation/widgets/favorites_sync_banner.dart';
 import 'package:moviex/features/movies/domain/entities/movie.dart';
 import 'package:moviex/features/movies/presentation/routes/movies_routes.dart';
 
@@ -21,10 +24,34 @@ class FavoritePage extends ConsumerWidget {
 
   Widget buildBody(WidgetRef ref) {
     final favoritesAsync = ref.watch(favoritesNotifierProvider);
-    return favoritesAsync.when(
-      data: (data) => _buildData(ref, data.values.toList()),
-      error: (error, stackTrace) => buildError(error, ref),
-      loading: () => Center(child: CircularProgressIndicator()),
+    final isSyncing =
+        ref.watch(favoritesSyncStatusProvider) == FavoritesSyncStatus.syncing;
+    return Column(
+      children: [
+        const FavoritesSyncBanner(),
+        Expanded(
+          child: favoritesAsync.when(
+            data: (data) => data.isEmpty
+                ? isSyncing
+                      ? _buildLoading()
+                      : _buildEmpty(ref)
+                : _buildData(ref, data.values.toList()),
+            error: (error, stackTrace) => buildError(error, ref),
+            loading: _buildLoading,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildLoading() => Center(child: CircularProgressIndicator());
+
+  Widget _buildEmpty(WidgetRef ref) {
+    return EmptyStateView(
+      message: "No favorites yet",
+      icon: Icons.favorite_border,
+      actionText: "Refresh",
+      onAction: () => ref.read(favoritesNotifierProvider.notifier).refresh(),
     );
   }
 

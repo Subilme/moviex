@@ -27,11 +27,12 @@ dependencies:
   webview_flutter: ^4.14.1
 
   # Logs
-  talker: ^5.2.0
-  talker_flutter: ^5.2.0
-  talker_dio_logger: ^5.2.0
-  talker_riverpod_logger: ^5.2.0
+  talker: ^5.3.0
+  talker_flutter: ^5.3.0
+  talker_dio_logger: ^5.3.0
+  talker_riverpod_logger: ^5.3.0
 
+  connectivity_plus: ^7.3.2
   shared_preferences: ^2.5.6
   flutter_secure_storage: ^11.2.0
   hive_ce: ^2.24.0

@@ -23,8 +23,11 @@ class AccountRemoteDataSource(this._dio, this._accountId) {
     return UserDto.fromJson(response.data);
   }
 
-  Future<AccountMovieListDto> getFavoriteMovies() async {
-    final response = await _dio.get("account/$_accountId/favorite/movies");
+  Future<AccountMovieListDto> getFavoriteMovies({int page = 1}) async {
+    final response = await _dio.get(
+      "account/$_accountId/favorite/movies",
+      queryParameters: {'page': page},
+    );
     return AccountMovieListDto.fromJson(response.data);
   }
 

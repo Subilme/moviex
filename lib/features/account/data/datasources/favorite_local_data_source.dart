@@ -3,13 +3,13 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce/hive_ce.dart';
+import 'package:moviex/core/providers/providers.dart';
 import 'package:moviex/features/account/data/models/account_movie_dto.dart';
-import 'package:moviex/features/account/presentation/providers/favorite_box_provider.dart';
 
 final favoriteLocalDataSourceProvider = Provider<FavoriteLocalDataSource>((
   Ref ref,
 ) {
-  final box = ref.watch(favoritesBoxProvider).requireValue;
+  final box = ref.watch(favoritesBoxProvider);
   return FavoriteLocalDataSource(box);
 });
 

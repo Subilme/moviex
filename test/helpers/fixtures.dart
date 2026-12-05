@@ -36,3 +36,55 @@ Movie testMovie(int id) => Movie(
   originalTitle: 'Movie $id',
   title: 'Movie $id',
 );
+
+/// JSON of one cast member inside `credits.cast`.
+Map<String, dynamic> castJson(
+  int id, {
+  String character = 'Hero',
+  int? gender = 1,
+}) => {
+  'adult': false,
+  'gender': gender,
+  'known_for_department': 'Acting',
+  'id': id,
+  'name': 'Actor $id',
+  'original_name': 'Actor $id',
+  'popularity': 5.5,
+  'profile_path': '/actor$id.jpg',
+  'cast_id': 100 + id,
+  'character': character,
+  'credit_id': 'cast-credit-$id',
+  'order': id,
+};
+
+/// JSON of one crew entry inside `credits.crew`. The same person appears once
+/// per job in TMDB, so the same [id] can be used with different [job]s.
+Map<String, dynamic> crewJson(int id, String job, {int? gender = 2}) => {
+  'adult': false,
+  'gender': gender,
+  'id': id,
+  'name': 'Crew $id',
+  'original_name': 'Crew $id',
+  'popularity': 1.5,
+  'profile_path': null,
+  'credit_id': 'crew-credit-$id-$job',
+  'department': 'Directing',
+  'job': job,
+};
+
+/// JSON of one video inside `videos.results`.
+Map<String, dynamic> videoJson(
+  String id, {
+  String? site = 'YouTube',
+  String? type = 'Trailer',
+  bool official = true,
+}) => {
+  'name': 'Video $id',
+  'key': 'key-$id',
+  'site': site,
+  'size': 1080,
+  'type': type,
+  'official': official,
+  'published_at': '2024-03-01T12:00:00.000Z',
+  'id': id,
+};

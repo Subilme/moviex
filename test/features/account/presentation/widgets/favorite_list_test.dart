@@ -48,7 +48,9 @@ void main() {
       expect(find.text('No internet connection'), findsOneWidget);
     });
 
-    testWidgets('shows nothing at all when there are no favorites', (tester) async {
+    testWidgets('shows nothing at all when there are no favorites', (
+      tester,
+    ) async {
       await pumpList(tester);
 
       favorites.emit([]);
@@ -59,7 +61,9 @@ void main() {
       expect(find.byType(ListSkeletonLoader), findsNothing);
     });
 
-    testWidgets('shows the title and a card for every favorite', (tester) async {
+    testWidgets('shows the title and a card for every favorite', (
+      tester,
+    ) async {
       await pumpList(tester);
 
       favorites.emit([testMovie(1), testMovie(2), testMovie(3)]);

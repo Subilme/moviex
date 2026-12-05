@@ -82,7 +82,10 @@ void main() {
       await tester.pump();
 
       final screen = tester.view.physicalSize / tester.view.devicePixelRatio;
-      expect(tester.getSize(find.byType(FavoritesSyncBanner)).width, screen.width);
+      expect(
+        tester.getSize(find.byType(FavoritesSyncBanner)).width,
+        screen.width,
+      );
     });
   });
 }

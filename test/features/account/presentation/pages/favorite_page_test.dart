@@ -65,7 +65,9 @@ void main() {
         expect(favorites.notifier.refreshes, 1);
       });
 
-      testWidgets('shows a spinner instead while a sync is running', (tester) async {
+      testWidgets('shows a spinner instead while a sync is running', (
+        tester,
+      ) async {
         await pumpPage(tester);
         favorites.emit([]);
         setStatus(tester, FavoritesSyncStatus.syncing);
@@ -75,7 +77,9 @@ void main() {
         expect(find.text('No favorites yet'), findsNothing);
       });
 
-      testWidgets('shows the empty state again when the sync ends', (tester) async {
+      testWidgets('shows the empty state again when the sync ends', (
+        tester,
+      ) async {
         await pumpPage(tester);
         favorites.emit([]);
         setStatus(tester, FavoritesSyncStatus.syncing);

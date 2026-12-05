@@ -48,7 +48,8 @@ class FavoritesHarness {
   );
 
   /// Pass this to `pumpApp(overrides: [...])`.
-  Override get override => favoritesNotifierProvider.overrideWith(() => notifier);
+  Override get override =>
+      favoritesNotifierProvider.overrideWith(() => notifier);
 
   /// The favorites become exactly [movies]. Call `tester.pump()` afterwards.
   void emit(List<Movie> movies) {

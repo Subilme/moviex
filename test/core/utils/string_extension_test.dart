@@ -5,8 +5,14 @@ void main() {
   group('StringExtension.countryCodeToFlag', () {
     // A flag emoji is two "regional indicator" characters: A = U+1F1E6, B = ...
     test('converts a country code to a flag', () {
-      expect('PT'.countryCodeToFlag(), String.fromCharCodes([0x1F1F5, 0x1F1F9]));
-      expect('RU'.countryCodeToFlag(), String.fromCharCodes([0x1F1F7, 0x1F1FA]));
+      expect(
+        'PT'.countryCodeToFlag(),
+        String.fromCharCodes([0x1F1F5, 0x1F1F9]),
+      );
+      expect(
+        'RU'.countryCodeToFlag(),
+        String.fromCharCodes([0x1F1F7, 0x1F1FA]),
+      );
     });
 
     test('is case insensitive', () {

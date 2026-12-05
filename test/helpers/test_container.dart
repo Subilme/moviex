@@ -43,7 +43,7 @@ Future<ProviderContainer> makeContainer({
 
   // FavoriteLocalDataSource uses `.requireValue`, so the box must be loaded.
   if (favoritesBox != null) {
-    await container.read(favoritesBoxProvider);
+    container.read(favoritesBoxProvider);
   }
   return container;
 }

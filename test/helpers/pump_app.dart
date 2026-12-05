@@ -17,6 +17,9 @@ Future<void> pumpApp(
 }) {
   return tester.pumpWidget(
     ProviderScope(
+      // Same as in main.dart. Without it a failed provider is retried after a
+      // delay, and the test ends with a timer that is still pending.
+      retry: (retryCount, error) => null,
       overrides: overrides,
       child: MaterialApp(
         theme: appTheme,

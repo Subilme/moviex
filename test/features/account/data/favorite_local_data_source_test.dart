@@ -110,7 +110,11 @@ void main() {
       await local.writeFavorites([testAccountMovie(1), testAccountMovie(2)]);
       await waitUntil(() => emitted.length == 3, reason: 'two more emissions');
 
-      expect(emitted, [<int>[], [1], [1, 2]]);
+      expect(emitted, [
+        <int>[],
+        [1],
+        [1, 2],
+      ]);
       await subscription.cancel();
     });
 

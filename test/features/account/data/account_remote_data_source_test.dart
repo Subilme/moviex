@@ -43,17 +43,21 @@ void main() {
       await dataSource.getFavoriteMovies();
       await dataSource.getFavoriteMovies(page: 3);
 
-      expect(adapter.calls, everyElement('GET account/$accountId/favorite/movies'));
-      expect([for (final r in adapter.requests) r.queryParameters['page']], [1, 3]);
+      expect(
+        adapter.calls,
+        everyElement('GET account/$accountId/favorite/movies'),
+      );
+      expect(
+        [for (final r in adapter.requests) r.queryParameters['page']],
+        [1, 3],
+      );
     });
 
     test('toggleFavoriteMovie posts the movie and the new state', () async {
       final adapter = fakeAccountServer();
 
-      await makeDataSource(adapter).toggleFavoriteMovie(
-        movieId: 7,
-        isFavorite: false,
-      );
+      await makeDataSource(adapter)
+          .toggleFavoriteMovie(movieId: 7, isFavorite: false);
 
       expect(adapter.calls, ['POST account/$accountId/favorite']);
       expect(adapter.requests.single.data, {
@@ -73,7 +77,9 @@ void main() {
     });
 
     test('HTTP errors are not hidden: they reach the repository', () async {
-      final adapter = FakeHttpClientAdapter((options) async => statusResponse(404));
+      final adapter = FakeHttpClientAdapter(
+        (options) async => statusResponse(404),
+      );
 
       await expectLater(
         makeDataSource(adapter).getUser(),

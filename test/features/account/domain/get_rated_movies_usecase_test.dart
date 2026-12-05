@@ -32,7 +32,10 @@ void main() {
       final container = await makeContainer(dio: makeTestDio(adapter));
       container.listen(ratedProvider, (previous, next) {});
 
-      await expectLater(container.read(ratedProvider.future), throwsA(anything));
+      await expectLater(
+        container.read(ratedProvider.future),
+        throwsA(anything),
+      );
 
       expect(
         container.read(ratedProvider).error,

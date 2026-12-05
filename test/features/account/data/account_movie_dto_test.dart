@@ -34,9 +34,8 @@ void main() {
     });
 
     test('toRatedMovie combines the movie and the rating', () {
-      final rated = AccountMovieDto.fromJson(
-        accountMovieJson(7, rating: 9),
-      ).toRatedMovie();
+      final rated = AccountMovieDto.fromJson(accountMovieJson(7, rating: 9))
+          .toRatedMovie();
 
       expect(rated.movie.id, 7);
       expect(rated.rating, 9.0);

@@ -84,10 +84,7 @@ void main() {
       final movie = MovieDto.fromJson({
         ...movieJson(1),
         'videos': {
-          'results': [
-            videoJson('a'),
-            videoJson('b', type: 'Teaser'),
-          ],
+          'results': [videoJson('a'), videoJson('b', type: 'Teaser')],
         },
       }).toMovie();
 

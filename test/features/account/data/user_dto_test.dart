@@ -16,20 +16,20 @@ void main() {
       expect(user.avatarUrl, 'https://image.tmdb.org/t/p/original/avatar.jpg');
     });
 
-    test('language comes from iso_639_1, country from the regional settings', () {
-      final user = UserDto.fromJson(userJson()).toEntity();
+    test(
+      'language comes from iso_639_1, country from the regional settings',
+      () {
+        final user = UserDto.fromJson(userJson()).toEntity();
 
-      // The regional settings say "ru", but the user language is iso_639_1.
-      expect(user.language, 'en');
-      expect(user.country, 'RU');
-    });
+        // The regional settings say "ru", but the user language is iso_639_1.
+        expect(user.language, 'en');
+        expect(user.country, 'RU');
+      },
+    );
 
     test('id, name and username are required, the rest is optional', () {
-      final user = UserDto.fromJson({
-        'id': 1,
-        'name': 'Bob',
-        'username': 'bob',
-      }).toEntity();
+      final user = UserDto.fromJson({'id': 1, 'name': 'Bob', 'username': 'bob'})
+          .toEntity();
 
       expect(user.username, 'bob');
       expect(user.description, isNull);
@@ -74,7 +74,10 @@ void main() {
     test('is null when there is nothing to show', () {
       expect(UserAvatar().avatarUrl, isNull);
       expect(
-        UserAvatar(tmdb: TmdbAvatar(avatarPath: ''), gravatar: Gravatar(hash: '')).avatarUrl,
+        UserAvatar(
+          tmdb: TmdbAvatar(avatarPath: ''),
+          gravatar: Gravatar(hash: ''),
+        ).avatarUrl,
         isNull,
       );
     });

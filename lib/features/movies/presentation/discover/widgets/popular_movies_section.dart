@@ -9,10 +9,13 @@ import 'package:moviex/core/widgets/skeleton_loader/list_skeleton_loader.dart';
 import 'package:moviex/features/movies/domain/entities/movie.dart';
 import 'package:moviex/features/movies/presentation/discover/providers/popular_movies_notifier.dart';
 
-class PopularMoviesSection extends ConsumerWidget {
+class const PopularMoviesSection({
+  super.key,
+  required this.onMovieTap,
+  required this.onAllTap,
+}) extends ConsumerWidget {
   final ValueChanged<int> onMovieTap;
-
-  const PopularMoviesSection({super.key, required this.onMovieTap});
+  final VoidCallback onAllTap;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -33,7 +36,7 @@ class PopularMoviesSection extends ConsumerWidget {
             child: Text("Что популярно", style: AppTextStyles.titleLarge),
           ),
           TextButton(
-            onPressed: () {},
+            onPressed: onAllTap,
             child: Text(
               "Посмотреть все",
               style: AppTextStyles.body.copyWith(color: AppColors.textPrimary),

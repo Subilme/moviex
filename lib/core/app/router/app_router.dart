@@ -21,9 +21,11 @@ final routerProvider = Provider.autoDispose((Ref ref) {
     ],
   );
 
+  final rootRoutes = [$popularMoviesRoute, $movieDetailRoute, $favoriteRoute];
+
   final GoRouter router = GoRouter(
     initialLocation: const DiscoverRoute().location,
-    routes: [navigationShellRoute, $movieDetailRoute, $favoriteRoute],
+    routes: [navigationShellRoute, ...rootRoutes],
   );
 
   ref.onDispose(router.dispose);

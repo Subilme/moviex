@@ -22,16 +22,18 @@ void main() {
   late FavoritesHarness favorites;
   late FutureHarness<List<Movie>> popular;
   late List<int> taps;
+  late int seeAllCalls;
 
   setUp(() {
     favorites = FavoritesHarness();
     popular = FutureHarness<List<Movie>>();
     taps = [];
+    seeAllCalls = 0;
   });
 
   Future<void> pumpSection(WidgetTester tester) => pumpApp(
     tester,
-    PopularMoviesSection(onMovieTap: taps.add),
+    PopularMoviesSection(onMovieTap: taps.add, onAllTap: () => seeAllCalls++),
     overrides: [
       favorites.override,
       popularMoviesProvider.overrideWith((ref) => popular.future),
@@ -95,6 +97,15 @@ void main() {
       await tester.pump();
 
       expect(taps, [2]);
+    });
+
+    testWidgets('tapping see all calls onSeeAllTap', (tester) async {
+      await pumpSection(tester);
+
+      await tester.tap(find.text('Посмотреть все'));
+      await tester.pump();
+
+      expect(seeAllCalls, 1);
     });
   });
 }

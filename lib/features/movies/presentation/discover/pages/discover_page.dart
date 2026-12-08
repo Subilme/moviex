@@ -28,6 +28,7 @@ class const DiscoverPage({super.key}) extends ConsumerWidget {
         SliverToBoxAdapter(
           child: PopularMoviesSection(
             onMovieTap: (id) => MovieDetailRoute(id).push(context),
+            onAllTap: () => PopularMoviesRoute().push(context),
           ),
         ),
         SliverGap(16),

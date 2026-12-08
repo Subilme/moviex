@@ -82,6 +82,42 @@ void main() {
       expect(state.loadMoreError, isA<ServerFailure>());
     });
 
+    test('a second loadMore is ignored while the first one runs', () async {
+      final adapter = popularServer();
+      final container = await makeContainer(dio: makeTestDio(adapter));
+      await container.read(popularMoviesNotifierProvider.future);
+      final notifier = container.read(popularMoviesNotifierProvider.notifier);
+
+      await Future.wait([notifier.loadMore(), notifier.loadMore()]);
+
+      expect(adapter.requests, hasLength(2));
+      final state = container.read(popularMoviesNotifierProvider).requireValue;
+      expect([for (final m in state.movies) m.id], [1, 2, 3, 4]);
+    });
+
+    test('a successful retry clears the loadMore error', () async {
+      var failNextPage = true;
+      final adapter = FakeHttpClientAdapter((options) async {
+        final page = options.queryParameters['page'] as int;
+        if (page == 2 && failNextPage) return statusResponse(500);
+        return jsonResponse(
+          moviePageJson(page: page, totalPages: 2, ids: [page]),
+        );
+      });
+      final container = await makeContainer(dio: makeTestDio(adapter));
+      await container.read(popularMoviesNotifierProvider.future);
+      final notifier = container.read(popularMoviesNotifierProvider.notifier);
+      await notifier.loadMore();
+
+      failNextPage = false;
+      await notifier.loadMore();
+
+      final state = container.read(popularMoviesNotifierProvider).requireValue;
+      expect([for (final m in state.movies) m.id], [1, 2]);
+      expect(state.loadMoreError, isNull);
+      expect(state.hasMore, isFalse);
+    });
+
     test('a failed first load surfaces a FailureException', () async {
       final adapter = FakeHttpClientAdapter(
         (options) async => statusResponse(404),
